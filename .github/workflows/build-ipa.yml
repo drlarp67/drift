@@ -1,0 +1,155 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish or update the GitHub Release for the app version
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Check Swift source size
+        run: bash scripts/check-swift-source-size.sh
+
+      - name: Select Xcode 26
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "26.0.1"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Install Rust iOS target
+        run: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y --profile minimal --default-toolchain stable
+          fi
+          if [ -f "$HOME/.cargo/env" ]; then
+            source "$HOME/.cargo/env"
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-apple-ios
+          rustup component add llvm-tools-preview
+          rustc --version
+
+      - name: Fetch location-enabled idevice binary
+        run: bash scripts/fetch-idevice.sh
+
+      - name: Verify location-simulation symbols
+        run: |
+          LC_ALL=C grep -a -q '_location_simulation_new' Vendor/idevice/libidevice_ffi.a
+          LC_ALL=C grep -a -q '_location_simulation_set' Vendor/idevice/libidevice_ffi.a
+          LC_ALL=C grep -a -q '_location_simulation_clear' Vendor/idevice/libidevice_ffi.a
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive without signing
+        run: |
+          xcodebuild clean archive \
+            -project Waypoint.xcodeproj \
+            -scheme Waypoint \
+            -configuration Release \
+            -archivePath build/Waypoint.xcarchive \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY='' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package IPA
+        run: |
+          test -d build/Waypoint.xcarchive/Products/Applications/Waypoint.app
+          rm -rf Payload
+          mkdir -p Payload
+          ditto build/Waypoint.xcarchive/Products/Applications/Waypoint.app Payload/Waypoint.app
+          ditto -c -k --sequesterRsrc --keepParent Payload Drift.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drift-ipa
+          path: Drift.ipa
+          retention-days: 30
+
+  release:
+    name: publish release
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (
+        (github.event_name == 'push' &&
+          startsWith(github.event.head_commit.message, 'release: ')) ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish_release)
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out release metadata
+        uses: actions/checkout@v4
+
+      - name: Download unsigned IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: Drift-ipa
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          version="$(awk -F'"' '/MARKETING_VERSION:/ { print $2; exit }' project.yml)"
+          test -n "$version"
+
+          tag="v$version"
+          (cd installer && zip -q ../Drift-Installer.zip "Install Drift.bat" Install-Drift.ps1)
+
+          ipa_sum="$(sha256sum Drift.ipa | awk '{ print $1 }')"
+          zip_sum="$(sha256sum Drift-Installer.zip | awk '{ print $1 }')"
+          notes="$(mktemp)"
+          repo_url="https://github.com/${GITHUB_REPOSITORY}"
+          cat > "$notes" <<EOF
+          ## Drift $version
+
+          **Windows:** download \`Drift-Installer.zip\`, unzip it and double-click \`Install Drift.bat\`.
+
+          **Manual:** install the unsigned \`Drift.ipa\` with [iloader](https://iloader.app) (Import IPA) or SideStore.
+
+          Guide: [English]($repo_url/blob/main/docs/INSTALL.md) · [Deutsch]($repo_url/blob/main/docs/INSTALL.de.md)
+
+          Based on Waypoint (AGPL-3.0): https://github.com/ykondury/WaypointApp
+
+          SHA-256 Drift.ipa: $ipa_sum
+          SHA-256 Drift-Installer.zip: $zip_sum
+          EOF
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" Drift.ipa Drift-Installer.zip --clobber
+            gh release edit "$tag" --title "Drift $version" --notes-file "$notes" --latest
+          else
+            gh release create "$tag" Drift.ipa Drift-Installer.zip \
+              --target "$GITHUB_SHA" --title "Drift $version" --notes-file "$notes" --latest
+          fi
