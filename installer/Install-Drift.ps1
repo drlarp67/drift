@@ -11,10 +11,11 @@
     Your Apple ID is only ever typed into iloader itself.
 
     Usage:  double-click "Install Drift.bat"
-            or: powershell -ExecutionPolicy Bypass -File Install-Drift.ps1 [-CheckOnly]
+            or: powershell -ExecutionPolicy Bypass -File Install-Drift.ps1 [-CheckOnly] [-German]
 #>
 param(
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    [switch]$German
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,7 +25,7 @@ $Repo        = 'Leo3ing/drift'
 $IpaUrl      = "https://github.com/$Repo/releases/latest/download/Drift.ipa"
 $ILoaderUrl  = 'https://github.com/nab138/iloader/releases/latest/download/iloader-windows-x64.msi'
 $ITunesUrl   = 'https://www.apple.com/itunes/download/win64'
-$German      = (Get-UICulture).TwoLetterISOLanguageName -eq 'de'
+# English by default; pass -German for German messages.
 
 function T([string]$de, [string]$en) { if ($German) { $de } else { $en } }
 
