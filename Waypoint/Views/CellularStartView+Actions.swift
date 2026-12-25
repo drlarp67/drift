@@ -12,8 +12,8 @@ extension CellularStartView {
         }
         .animation(.easeInOut(duration: 0.24), value: progressIndex)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Fortschritt")
-        .accessibilityValue("Schritt \(progressIndex + 1) von 3")
+        .accessibilityLabel("Progress")
+        .accessibilityValue("Step \(progressIndex + 1) of 3")
     }
 
     @ViewBuilder
@@ -22,7 +22,7 @@ extension CellularStartView {
         case .needsLocalDevVPN:
             VStack(spacing: 11) {
                 Link(destination: localDevVPNAppStoreURL) {
-                    Label("LocalDevVPN installieren", systemImage: "arrow.down.app.fill")
+                    Label("Install LocalDevVPN", systemImage: "arrow.down.app.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -31,7 +31,7 @@ extension CellularStartView {
                 Button {
                     model.checkLocalDevVPNInstallation()
                 } label: {
-                    Label("Nochmal prüfen", systemImage: "arrow.clockwise")
+                    Label("Check again", systemImage: "arrow.clockwise")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -43,7 +43,7 @@ extension CellularStartView {
                 Button {
                     isChoosingPairingFile = true
                 } label: {
-                    Label("Pairing-Datei auswählen", systemImage: "folder.fill")
+                    Label("Choose pairing file", systemImage: "folder.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -54,7 +54,7 @@ extension CellularStartView {
                     Button {
                         isSideStoreConfirmationPresented = true
                     } label: {
-                        Label("Von SideStore holen", systemImage: "arrow.up.forward.app.fill")
+                        Label("Get from SideStore", systemImage: "arrow.up.forward.app.fill")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
@@ -63,13 +63,13 @@ extension CellularStartView {
                 }
 
                 if model.isPreparing {
-                    ProgressView("Pairing-Datei wird importiert …")
+                    ProgressView("Importing pairing file …")
                         .font(.footnote)
                 }
 
                 Text(model.isSideStoreAvailable
-                    ? "Nimm die Pairing-Datei für genau dieses iPhone."
-                    : "Nimm die Pairing-Datei für genau dieses iPhone.")
+                    ? "Use the pairing file made for this exact iPhone."
+                    : "Use the pairing file made for this exact iPhone.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -80,7 +80,7 @@ extension CellularStartView {
                 Button {
                     model.retryCellularLaunch()
                 } label: {
-                    Label("Nochmal versuchen", systemImage: "arrow.clockwise")
+                    Label("Try again", systemImage: "arrow.clockwise")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -90,7 +90,7 @@ extension CellularStartView {
                     Button {
                         model.replacePairingForCellularLaunch()
                     } label: {
-                        Label("Pairing-Datei ersetzen", systemImage: "doc.badge.arrow.up")
+                        Label("Replace pairing file", systemImage: "doc.badge.arrow.up")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
@@ -98,7 +98,7 @@ extension CellularStartView {
                 }
 
                 Link(destination: localDevVPNAppStoreURL) {
-                    Label("LocalDevVPN im App Store", systemImage: "arrow.up.forward.app")
+                    Label("LocalDevVPN in the App Store", systemImage: "arrow.up.forward.app")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -109,7 +109,7 @@ extension CellularStartView {
             if !model.notificationWarningsEnabled {
                 if model.disconnectAlertsDenied {
                     Link(destination: URL(string: UIApplication.openNotificationSettingsURLString)!) {
-                        Label("Mitteilungen erlauben", systemImage: "bell.badge")
+                        Label("Allow notifications", systemImage: "bell.badge")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -118,7 +118,7 @@ extension CellularStartView {
                     Button {
                         model.setDisconnectAlertsEnabled(true)
                     } label: {
-                        Label("Warnen, wenn es stoppt", systemImage: "bell.badge")
+                        Label("Warn me if it stops", systemImage: "bell.badge")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)

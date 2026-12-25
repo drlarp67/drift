@@ -92,7 +92,7 @@ extension MapSpoofView {
                 placeSearch.clearSuggestions()
             } catch {
                 guard !Task.isCancelled else { return }
-                model.showError(title: "Suche fehlgeschlagen", error: error)
+                model.showError(title: "Search failed", error: error)
             }
         }
     }

@@ -30,7 +30,7 @@
 | Computer | Windows PC, needed **once** to install (and every 7 days with a free Apple ID) |
 | Apple ID | A free Apple ID that can be used for development (see [FAQ](docs/INSTALL.md#faq)) |
 | On the iPhone | [LocalDevVPN](https://apps.apple.com/app/id6755608044) (free, App Store), Developer Mode |
-| App language | German (English UI planned) |
+| App language | English |
 
 ## Quick install (Windows)
 

@@ -29,7 +29,7 @@ final class AppModel: ObservableObject {
                 do {
                     try BackgroundKeepAlive.shared.start()
                 } catch {
-                    presentError(title: "Hintergrund-Modus nicht verfügbar", error: error)
+                    presentError(title: "Background mode unavailable", error: error)
                 }
             } else if !backgroundKeepAliveEnabled {
                 BackgroundKeepAlive.shared.stop()
@@ -149,7 +149,7 @@ final class AppModel: ObservableObject {
     func invalidateConnectionReadiness() {
         tunnelState = .required
         developerImageState = .required
-        preparationMessage = "LocalDevVPN neu verbinden"
+        preparationMessage = "Reconnect LocalDevVPN"
     }
 }
 

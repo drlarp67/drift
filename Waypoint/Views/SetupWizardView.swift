@@ -111,13 +111,13 @@ struct SetupWizardView: View {
             Button {
                 advance()
             } label: {
-                Text(step == .done ? "Los geht's 🚀" : "Weiter")
+                Text(step == .done ? "Let's go 🚀" : "Next")
             }
             .buttonStyle(GradientButtonStyle())
             .disabled(!canContinue)
 
             if step != .welcome && step != .done {
-                Button("Zurück") {
+                Button("Back") {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                         step = WizardStep(rawValue: step.rawValue - 1) ?? .welcome
                     }
@@ -135,9 +135,9 @@ struct SetupWizardView: View {
         switch step {
         case .welcome:
             VStack(alignment: .leading, spacing: 12) {
-                bullet("1", "Entwicklermodus am iPhone einschalten")
-                bullet("2", "Gratis-App LocalDevVPN laden")
-                bullet("3", "Pairing-Datei holen")
+                bullet("1", "Turn on Developer Mode on the iPhone")
+                bullet("2", "Get the free app LocalDevVPN")
+                bullet("3", "Get the pairing file")
             }
             .padding(18)
             .glass(cornerRadius: 22)
@@ -145,16 +145,16 @@ struct SetupWizardView: View {
         case .developerMode:
             VStack(spacing: 12) {
                 instruction([
-                    "Öffne die **Einstellungen**-App",
-                    "**Datenschutz & Sicherheit** → ganz nach unten",
-                    "**Entwicklermodus** einschalten → iPhone startet neu",
-                    "Nach dem Neustart **Aktivieren** tippen"
+                    "Open the **Settings** app",
+                    "**Privacy & Security** → scroll to the bottom",
+                    "Turn on **Developer Mode** → iPhone restarts",
+                    "After the restart, tap **Turn On**"
                 ])
                 Button {
                     devModeConfirmed.toggle()
                 } label: {
                     Label(
-                        devModeConfirmed ? "Entwicklermodus ist an" : "Hab ich gemacht",
+                        devModeConfirmed ? "Developer Mode is on" : "I've done this",
                         systemImage: devModeConfirmed ? "checkmark.circle.fill" : "circle"
                     )
                 }
@@ -165,18 +165,18 @@ struct SetupWizardView: View {
             VStack(spacing: 12) {
                 statusRow(
                     done: model.isLocalDevVPNInstalled,
-                    doneText: "LocalDevVPN ist installiert",
-                    todoText: "LocalDevVPN fehlt noch"
+                    doneText: "LocalDevVPN is installed",
+                    todoText: "LocalDevVPN is still missing"
                 )
                 if !model.isLocalDevVPNInstalled {
                     Link(destination: localDevVPNAppStoreURL) {
-                        Label("Im App Store laden (gratis)", systemImage: "arrow.down.app.fill")
+                        Label("Get it from the App Store (free)", systemImage: "arrow.down.app.fill")
                     }
                     .buttonStyle(GradientButtonStyle())
                     Button {
                         model.refreshLocalDevVPNAvailability()
                     } label: {
-                        Label("Nochmal prüfen", systemImage: "arrow.clockwise")
+                        Label("Check again", systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(GlassButtonStyle())
                 } else {
@@ -185,10 +185,10 @@ struct SetupWizardView: View {
                             UIApplication.shared.open(url)
                         }
                     } label: {
-                        Label("Einmal öffnen & VPN erlauben", systemImage: "network.badge.shield.half.filled")
+                        Label("Open once & allow VPN", systemImage: "network.badge.shield.half.filled")
                     }
                     .buttonStyle(GlassButtonStyle())
-                    Text("Wenn iOS fragt „VPN-Konfiguration hinzufügen?“, tippe auf **Erlauben**. Danach schaltet Drift LocalDevVPN immer selbst an – du musst die App nie wieder öffnen.")
+                    Text("When iOS asks to add VPN configurations, tap **Allow**. After that, Drift always turns on LocalDevVPN by itself. You never have to open that app again.")
                         .font(.footnote)
                         .foregroundStyle(Theme.secondaryText)
                         .multilineTextAlignment(.center)
@@ -199,14 +199,14 @@ struct SetupWizardView: View {
             VStack(spacing: 12) {
                 statusRow(
                     done: model.pairingState.isReady,
-                    doneText: "Pairing-Datei ist da",
-                    todoText: "Pairing-Datei fehlt noch"
+                    doneText: "Pairing file is ready",
+                    todoText: "Pairing file is still missing"
                 )
                 if model.isSideStoreAvailable {
                     Button {
                         model.requestPairingFromSideStore()
                     } label: {
-                        Label("Von SideStore holen", systemImage: "arrow.up.forward.app.fill")
+                        Label("Get from SideStore", systemImage: "arrow.up.forward.app.fill")
                     }
                     .buttonStyle(GradientButtonStyle())
                     .disabled(model.isPreparing)
@@ -214,14 +214,14 @@ struct SetupWizardView: View {
                 Button {
                     isChoosingPairingFile = true
                 } label: {
-                    Label("Datei auswählen", systemImage: "folder.fill")
+                    Label("Choose file", systemImage: "folder.fill")
                 }
                 .buttonStyle(GlassButtonStyle())
                 .disabled(model.isPreparing)
 
                 Text(model.isSideStoreAvailable
-                    ? "Am einfachsten: „Von SideStore holen“. SideStore öffnet sich kurz und schickt die Datei zurück."
-                    : "Die Pairing-Datei erstellst du einmal am PC (siehe Anleitung) und legst sie in die Dateien-App.")
+                    ? "Easiest: “Get from SideStore”. SideStore opens briefly and sends the file back."
+                    : "Create the pairing file once on your PC (see the guide) and save it to the Files app.")
                     .font(.footnote)
                     .foregroundStyle(Theme.secondaryText)
                     .multilineTextAlignment(.center)
@@ -229,10 +229,10 @@ struct SetupWizardView: View {
 
         case .done:
             VStack(alignment: .leading, spacing: 12) {
-                bullet("📍", "Stadt antippen oder Ort suchen")
-                bullet("✨", "Auf **Teleportieren** tippen")
-                bullet("📶", "Ohne WLAN? Drift führt dich durch den Flugmodus-Trick")
-                bullet("🔴", "Roter Knopf = echtes GPS zurück")
+                bullet("📍", "Tap a city or search for a place")
+                bullet("✨", "Tap **Teleport**")
+                bullet("📶", "No Wi-Fi? Drift guides you through the Airplane Mode trick")
+                bullet("🔴", "Red button = back to real GPS")
             }
             .padding(18)
             .glass(cornerRadius: 22)
@@ -323,26 +323,26 @@ enum WizardStep: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .welcome: return "Willkommen bei Drift"
-        case .developerMode: return "Entwicklermodus"
+        case .welcome: return "Welcome to Drift"
+        case .developerMode: return "Developer Mode"
         case .localDevVPN: return "LocalDevVPN"
-        case .pairing: return "Pairing-Datei"
-        case .done: return "Alles bereit!"
+        case .pairing: return "Pairing file"
+        case .done: return "All set!"
         }
     }
 
     var message: String {
         switch self {
         case .welcome:
-            return "Einmal einrichten, dann bist du mit einem Tipp überall auf der Welt. Dauert ca. 2 Minuten."
+            return "Set it up once, then go anywhere in the world with one tap. Takes about 2 minutes."
         case .developerMode:
-            return "Damit Drift deinen Standort ändern darf, muss der Entwicklermodus an sein."
+            return "Developer Mode must be on so Drift can change your location."
         case .localDevVPN:
-            return "Eine kleine Gratis-App, über die Drift mit deinem iPhone redet. Du musst sie nur installieren."
+            return "A small free app that Drift uses to talk to your iPhone. You only have to install it."
         case .pairing:
-            return "Ein digitaler Schlüssel, der Drift erlaubt, dein iPhone zu steuern. Nur einmal nötig."
+            return "A digital key that allows Drift to control your iPhone. Needed only once."
         case .done:
-            return "So funktioniert's:"
+            return "How it works:"
         }
     }
 }

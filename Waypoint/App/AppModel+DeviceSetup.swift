@@ -5,7 +5,7 @@ extension AppModel {
         guard !isPreparing else { return }
         guard cellularLaunchOperationID == nil else { return }
         guard simulatedCoordinate == nil else {
-            presentError(title: "Fake-Standort läuft", message: "Stoppe den Fake-Standort zuerst.")
+            presentError(title: "Simulated location is active", message: "Stop the simulated location first.")
             return
         }
 
@@ -13,7 +13,7 @@ extension AppModel {
             try await prepareDeviceCore()
         } catch {
             await recordPreparationFailure(error)
-            presentError(title: "Vorbereitung fehlgeschlagen", error: error)
+            presentError(title: "Preparation failed", error: error)
         }
     }
 
@@ -33,9 +33,9 @@ extension AppModel {
                 try DeveloperImageStore.removeAll()
                 tunnelState = .required
                 developerImageState = .required
-                preparationMessage = "Support-Dateien gelöscht"
+                preparationMessage = "Support files deleted"
             } catch {
-                presentError(title: "Zurücksetzen fehlgeschlagen", error: error)
+                presentError(title: "Reset failed", error: error)
             }
         }
     }
@@ -43,11 +43,11 @@ extension AppModel {
 
     func prepareDeviceCore() async throws {
         guard !isPreparing else {
-            throw DeviceBridgeError.message("Die Vorbereitung läuft schon.")
+            throw DeviceBridgeError.message("Preparation is already running.")
         }
         guard PairingFileStore.exists else {
             pairingState = .required
-            throw DeviceBridgeError.message("Importiere zuerst die Pairing-Datei (Einstellungen → Pairing-Datei).")
+            throw DeviceBridgeError.message("Import the pairing file first (Settings → Pairing file).")
         }
 
         isPreparing = true
@@ -56,37 +56,37 @@ extension AppModel {
         pairingState = .ready
         tunnelState = .checking
         developerImageState = .required
-        preparationMessage = "Verbinde über LocalDevVPN …"
+        preparationMessage = "Connecting through LocalDevVPN …"
 
         try await bridge.connect(pairingFile: PairingFileStore.fileURL)
         try Task.checkCancellation()
         tunnelState = .ready
         developerImageState = .checking
-        preparationMessage = "Prüfe Support-Dateien …"
+        preparationMessage = "Checking support files …"
 
         if try await bridge.isDeveloperImageMounted() {
             try Task.checkCancellation()
             developerImageState = .ready
-            preparationMessage = "Bereit"
+            preparationMessage = "Ready"
             return
         }
 
         for artifact in DeveloperImageStore.artifacts where !DeveloperImageStore.isPresent(artifact) {
-            preparationMessage = "Lade \(artifact.label) …"
+            preparationMessage = "Downloading \(artifact.label) …"
             try await DeveloperImageStore.download(artifact)
             try Task.checkCancellation()
         }
 
-        preparationMessage = "Richte iPhone ein …"
+        preparationMessage = "Setting up iPhone …"
         try await bridge.mountDeveloperImage(DeveloperImageStore.paths)
         try Task.checkCancellation()
 
         guard try await bridge.isDeveloperImageMounted() else {
-            throw DeviceBridgeError.message("iOS hat die Support-Dateien nicht bestätigt. Starte das iPhone neu und versuch es nochmal.")
+            throw DeviceBridgeError.message("iOS did not confirm the support files. Restart the iPhone and try again.")
         }
 
         developerImageState = .ready
-        preparationMessage = "Bereit"
+        preparationMessage = "Ready"
     }
 
     func recordPreparationFailure(_ error: Error) async {
@@ -97,7 +97,7 @@ extension AppModel {
             tunnelState = .required
             developerImageState = .failed(error.localizedDescription)
         }
-        preparationMessage = "Einrichtung prüfen"
+        preparationMessage = "Check setup"
     }
 }
 

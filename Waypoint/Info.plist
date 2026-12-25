@@ -83,9 +83,9 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Waypoint connects to this iPhone through LocalDevVPN to use Apple's developer location-simulation service.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Drift nutzt im Hintergrund ungenaue Standort-Aktivität, damit die Verbindung beim App-Wechsel aktiv bleibt.</string>
+	<string>Drift uses low-accuracy location activity in the background to keep the connection alive when you switch apps.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Drift nutzt ungenaue Standort-Aktivität nur, um die Simulation aktiv zu halten.</string>
+	<string>Drift only uses low-accuracy location activity to keep the simulation active.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

@@ -12,9 +12,9 @@ struct FavoritesView: View {
                         Image(systemName: "star.circle.fill")
                             .font(.system(size: 54))
                             .foregroundStyle(Theme.accent)
-                        Text("Noch keine Favoriten")
+                        Text("No favorites yet")
                             .font(.system(.title3, design: .rounded, weight: .bold))
-                        Text("Tippe auf den Stern unten auf der Karte, um einen Ort zu speichern.")
+                        Text("Tap the star at the bottom of the map to save a place.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -52,7 +52,7 @@ struct FavoritesView: View {
                     .scrollContentBackground(.hidden)
                 }
             }
-            .navigationTitle("Favoriten")
+            .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
         }
     }

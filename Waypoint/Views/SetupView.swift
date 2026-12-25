@@ -23,7 +23,7 @@ struct SetupView: View {
         List {
             Section {
                 setupRow(
-                    title: "Pairing-Datei",
+                    title: "Pairing file",
                     detail: pairingDetail,
                     state: model.pairingState
                 )
@@ -33,7 +33,7 @@ struct SetupView: View {
                     state: localDevVPNState
                 )
                 setupRow(
-                    title: "Entwickler-Unterstützung",
+                    title: "Developer support",
                     detail: developerImageDetail,
                     state: model.developerImageState
                 )
@@ -48,13 +48,13 @@ struct SetupView: View {
                             Button {
                                 isChoosingPairingFile = true
                             } label: {
-                                Label("Pairing-Datei auswählen", systemImage: "folder")
+                                Label("Choose pairing file", systemImage: "folder")
                             }
 
                             Button {
                                 isSideStoreConfirmationPresented = true
                             } label: {
-                                Label("Mit SideStore importieren", systemImage: "arrow.up.forward.app")
+                                Label("Import with SideStore", systemImage: "arrow.up.forward.app")
                             }
                         } label: {
                             pairingImportLabel
@@ -73,23 +73,23 @@ struct SetupView: View {
                     dismiss()
                     UserDefaults.standard.set(false, forKey: "drift.onboardingDone")
                 } label: {
-                    Label("Einrichtungs-Assistent öffnen", systemImage: "wand.and.stars")
+                    Label("Open setup assistant", systemImage: "wand.and.stars")
                 }
 
                 if !model.isLocalDevVPNInstalled {
                     Link(destination: localDevVPNAppStoreURL) {
-                        Label("LocalDevVPN installieren", systemImage: "arrow.down.app.fill")
+                        Label("Install LocalDevVPN", systemImage: "arrow.down.app.fill")
                     }
                 }
             } header: {
-                Text("Einrichtung")
+                Text("Setup")
             } footer: {
-                Text(model.isSideStoreAvailable ? "Am besten über die Dateien-App. SideStore ist optional." : "Importiere die Pairing-Datei, die für dieses iPhone erstellt wurde.")
+                Text(model.isSideStoreAvailable ? "The Files app works best. SideStore is optional." : "Import the pairing file created for this iPhone.")
             }
 
             Section {
                 Toggle(
-                    "Benachrichtigen, wenn es stoppt",
+                    "Notify me if it stops",
                     isOn: Binding(
                         get: { model.disconnectAlertsEnabled },
                         set: { model.setDisconnectAlertsEnabled($0) }
@@ -99,21 +99,21 @@ struct SetupView: View {
 
                 if model.disconnectAlertsDenied {
                     Link(destination: URL(string: UIApplication.openNotificationSettingsURLString)!) {
-                        Label("Mitteilungs-Einstellungen öffnen", systemImage: "bell.badge")
+                        Label("Open notification settings", systemImage: "bell.badge")
                     }
                 }
             } header: {
-                Text("Mitteilungen")
+                Text("Notifications")
             } footer: {
-                Text("Warnt dich, wenn der Fake-Standort nicht mehr bestätigt werden kann.")
+                Text("Warns you when the simulated location can no longer be confirmed.")
             }
 
             Section {
-                Toggle("Im Hintergrund aktiv halten", isOn: $model.backgroundKeepAliveEnabled)
+                Toggle("Keep active in the background", isOn: $model.backgroundKeepAliveEnabled)
             } header: {
-                Text("Hintergrund")
+                Text("Background")
             } footer: {
-                Text("Hält den Standort, wenn du die App wechselst. Braucht etwas mehr Akku.")
+                Text("Keeps the location when you switch apps. Uses a little more battery.")
             }
 
             Section {
@@ -126,41 +126,41 @@ struct SetupView: View {
                     }
                 } label: {
                     Label(
-                        diagnosticsCopied ? "Kopiert" : "Diagnose kopieren",
+                        diagnosticsCopied ? "Copied" : "Copy diagnostics",
                         systemImage: diagnosticsCopied ? "checkmark.circle.fill" : "doc.on.doc"
                     )
                 }
 
                 ShareLink(item: DiagnosticsLog.shared.fileLocation) {
-                    Label("Diagnose-Datei teilen", systemImage: "square.and.arrow.up")
+                    Label("Share diagnostics file", systemImage: "square.and.arrow.up")
                 }
 
-                Button("Diagnose löschen", role: .destructive) {
+                Button("Delete diagnostics", role: .destructive) {
                     DiagnosticsLog.shared.clear()
                     diagnosticsCopied = false
                 }
             } header: {
-                Text("Diagnose")
+                Text("Diagnostics")
             } footer: {
-                Text("\(DiagnosticsLog.shared.summary). Protokolliert Netzwerkwechsel und Fehlercodes. Pairing-Schlüssel werden nie gespeichert.")
+                Text("\(DiagnosticsLog.shared.summary). Logs network changes and error codes. Pairing keys are never saved.")
             }
 
             Section {
-                Button("Support-Dateien zurücksetzen", role: .destructive) {
+                Button("Reset support files", role: .destructive) {
                     model.resetDeveloperImage()
                 }
                 .disabled(model.isPreparing || model.simulatedCoordinate != nil)
             } header: {
-                Text("Fehlerbehebung")
+                Text("Troubleshooting")
             } footer: {
-                Text("Nur nutzen, wenn die Vorbereitung immer wieder fehlschlägt.")
+                Text("Only use this if preparation keeps failing.")
             }
         }
-        .navigationTitle("Einstellungen")
+        .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Fertig") { dismiss() }
+                Button("Done") { dismiss() }
             }
         }
         .fileImporter(
@@ -170,22 +170,22 @@ struct SetupView: View {
             onCompletion: model.importPairingFile
         )
         .confirmationDialog(
-            "Mit SideStore importieren?",
+            "Import with SideStore?",
             isPresented: $isSideStoreConfirmationPresented,
             titleVisibility: .visible
         ) {
-            Button("SideStore öffnen") {
+            Button("Open SideStore") {
                 model.requestPairingFromSideStore()
             }
-            Button("Abbrechen", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("SideStore übergibt die Pairing-Datei über einen Link, der in Logs auftauchen kann. „Pairing-Datei auswählen“ ist privater.")
+            Text("SideStore passes the pairing file through a link that can show up in logs. “Choose pairing file” is more private.")
         }
     }
 
     private var pairingImportLabel: some View {
         Label(
-            model.pairingState.isReady ? "Pairing-Datei ersetzen" : "Pairing-Datei importieren",
+            model.pairingState.isReady ? "Replace pairing file" : "Import pairing file",
             systemImage: "doc.badge.plus"
         )
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -193,25 +193,25 @@ struct SetupView: View {
     }
 
     private var pairingDetail: String {
-        detail(for: model.pairingState, ready: "Importiert", required: "Fehlt")
+        detail(for: model.pairingState, ready: "Imported", required: "Missing")
     }
 
     private var tunnelDetail: String {
-        detail(for: localDevVPNState, ready: "Verbunden", required: "Bereit zum Verbinden")
+        detail(for: localDevVPNState, ready: "Connected", required: "Ready to connect")
     }
 
     private var localDevVPNState: SetupCheckState {
-        model.isLocalDevVPNInstalled ? model.tunnelState : .failed("Nicht installiert")
+        model.isLocalDevVPNInstalled ? model.tunnelState : .failed("Not installed")
     }
 
     private var developerImageDetail: String {
-        detail(for: model.developerImageState, ready: "Bereit", required: "Nicht geprüft")
+        detail(for: model.developerImageState, ready: "Ready", required: "Not checked")
     }
 
     private func detail(for state: SetupCheckState, ready: String, required: String) -> String {
         switch state {
         case .required: return required
-        case .checking: return "Prüfe …"
+        case .checking: return "Checking …"
         case .ready: return ready
         case .failed(let message): return message
         }

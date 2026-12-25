@@ -12,11 +12,11 @@ enum DeviceBridgeError: LocalizedError, Sendable {
     var errorDescription: String? {
         switch self {
         case .invalidCoordinate:
-            return "Wähle einen gültigen Ort."
+            return "Choose a valid location."
         case .ffi(let code, let message):
-            return "\(message) (Fehler \(code))"
+            return "\(message) (Error \(code))"
         case .locationWriteTimedOut(let seconds):
-            return "Das iPhone hat nach \(seconds) Sekunden nicht geantwortet. Verbinde LocalDevVPN im WLAN neu und starte nochmal."
+            return "The iPhone did not respond after \(seconds) seconds. Reconnect LocalDevVPN on Wi-Fi and start again."
         case .message(let message):
             return message
         }

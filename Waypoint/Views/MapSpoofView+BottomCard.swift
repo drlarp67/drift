@@ -9,14 +9,14 @@ extension MapSpoofView {
                         if model.simulatedCoordinate != nil {
                             LiveBadge()
                         }
-                        Text(model.simulatedCoordinate != nil ? "Du bist hier" : "Ziel")
+                        Text(model.simulatedCoordinate != nil ? "You are here" : "Destination")
                             .font(.system(.caption, design: .rounded, weight: .bold))
                             .textCase(.uppercase)
                             .tracking(1)
                             .foregroundStyle(Theme.secondaryText)
                     }
 
-                    Text(placeName.isEmpty ? "Unbekannter Ort" : placeName)
+                    Text(placeName.isEmpty ? "Unknown place" : placeName)
                         .font(.system(.title2, design: .rounded, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
@@ -41,7 +41,7 @@ extension MapSpoofView {
                         .background(Color.white.opacity(0.08), in: Circle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Als Favorit speichern")
+                .accessibilityLabel("Save as favorite")
             }
 
             HStack(spacing: 10) {
@@ -99,7 +99,7 @@ extension MapSpoofView {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: "stop.fill")
-                Text("Spoofing stoppen")
+                Text("Stop spoofing")
             }
             .font(.system(.headline, design: .rounded, weight: .bold))
             .foregroundStyle(.white)
@@ -113,7 +113,7 @@ extension MapSpoofView {
         .buttonStyle(.plain)
         .disabled(model.isChangingSimulation || model.isCellularLaunchRunning)
         .opacity(model.isChangingSimulation || model.isCellularLaunchRunning ? 0.5 : 1)
-        .accessibilityLabel("Spoofing stoppen und echten Standort wiederherstellen")
+        .accessibilityLabel("Stop spoofing and restore the real location")
     }
 
     private var isPrimaryDisabled: Bool {
@@ -131,7 +131,7 @@ extension MapSpoofView {
             Button {
                 isCellularHandoffConfirmationPresented = true
             } label: {
-                Label("Auf mobile Daten wechseln", systemImage: "antenna.radiowaves.left.and.right")
+                Label("Switch to mobile data", systemImage: "antenna.radiowaves.left.and.right")
                     .font(.system(.footnote, design: .rounded, weight: .semibold))
                     .foregroundStyle(Theme.secondaryText)
             }
@@ -139,16 +139,16 @@ extension MapSpoofView {
             .disabled(model.isChangingSimulation)
 
         case .arming:
-            handoffProgress("Wechsel wird vorbereitet …", detail: "Flugmodus an lassen, WLAN aus")
+            handoffProgress("Preparing the switch …", detail: "Keep Airplane Mode on, Wi-Fi off")
 
         case .waiting(let secondsRemaining):
-            handoffProgress("Flugmodus jetzt ausschalten", detail: "WLAN aus lassen • noch \(secondsRemaining)s")
+            handoffProgress("Turn off Airplane Mode now", detail: "Keep Wi-Fi off • \(secondsRemaining)s left")
 
         case .verifying:
-            handoffProgress("Verbindung wird geprüft …", detail: nil)
+            handoffProgress("Checking connection …", detail: nil)
 
         case .succeeded:
-            Label("Läuft jetzt über mobile Daten", systemImage: "checkmark.circle.fill")
+            Label("Now running on mobile data", systemImage: "checkmark.circle.fill")
                 .font(.system(.footnote, design: .rounded, weight: .semibold))
                 .foregroundStyle(Theme.live)
 
@@ -158,10 +158,10 @@ extension MapSpoofView {
                     .font(.caption)
                     .foregroundStyle(Theme.orange)
                 HStack(spacing: 8) {
-                    Button("Nochmal versuchen") {
+                    Button("Try again") {
                         isCellularHandoffConfirmationPresented = true
                     }
-                    Button("Normal fortsetzen") {
+                    Button("Continue normally") {
                         isKeepaliveResumeConfirmationPresented = true
                     }
                 }
@@ -187,7 +187,7 @@ extension MapSpoofView {
             }
             Spacer(minLength: 0)
             if model.cellularHandoffState != .verifying {
-                Button("Abbrechen") {
+                Button("Cancel") {
                     model.cancelCellularHandoff()
                 }
                 .font(.footnote.weight(.semibold))
@@ -197,12 +197,12 @@ extension MapSpoofView {
     }
 
     private var primaryButtonTitle: String {
-        if model.simulatedCoordinate != nil { return "Hierhin verschieben" }
+        if model.simulatedCoordinate != nil { return "Move here" }
         switch pathMonitor.activeConnection {
-        case .wifi: return "Teleportieren"
-        case .cellular: return "Mit mobilen Daten starten"
-        case .unknown: return "Prüfe Verbindung …"
-        case .offline: return "Keine Verbindung"
+        case .wifi: return "Teleport"
+        case .cellular: return "Start on mobile data"
+        case .unknown: return "Checking connection …"
+        case .offline: return "No connection"
         }
     }
 

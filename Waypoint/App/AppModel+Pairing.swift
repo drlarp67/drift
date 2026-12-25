@@ -5,8 +5,8 @@ extension AppModel {
     func requestPairingFromSideStore() {
         guard let url = sideStorePairingURL() else {
             presentError(
-                title: "SideStore-Import nicht möglich",
-                message: "Nimm stattdessen „Pairing-Datei auswählen“."
+                title: "SideStore import not available",
+                message: "Use “Choose pairing file” instead."
             )
             return
         }
@@ -14,7 +14,7 @@ extension AppModel {
             guard !didOpen else { return }
             Task { @MainActor in
                 self?.pairingImportFailed(
-                    "SideStore konnte nicht geöffnet werden. Nimm stattdessen „Pairing-Datei auswählen“."
+                    "SideStore could not be opened. Use “Choose pairing file” instead."
                 )
             }
         }
@@ -38,12 +38,12 @@ extension AppModel {
 
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let payload = components.queryItems?.first(where: { $0.name.lowercased() == "data" })?.value else {
-            pairingImportFailed("SideStore hat keine gültige Pairing-Datei geliefert.")
+            pairingImportFailed("SideStore did not return a valid pairing file.")
             return
         }
 
         guard simulatedCoordinate == nil else {
-            presentError(title: "Erst stoppen", message: "Stoppe den Fake-Standort, bevor du die Pairing-Datei ersetzt.")
+            presentError(title: "Stop first", message: "Stop the simulated location before you replace the pairing file.")
             return
         }
 
@@ -67,7 +67,7 @@ extension AppModel {
 
     func importPairingFile(_ result: Result<[URL], Error>) {
         guard simulatedCoordinate == nil else {
-            presentError(title: "Erst stoppen", message: "Stoppe den Fake-Standort, bevor du die Pairing-Datei ersetzt.")
+            presentError(title: "Stop first", message: "Stop the simulated location before you replace the pairing file.")
             return
         }
 
@@ -108,11 +108,11 @@ extension AppModel {
     private func pairingImportFailed(_ message: String) {
         if let operationID = cellularLaunchOperationID {
             failCellularLaunch(
-                "Die Pairing-Datei konnte nicht importiert werden. Nimm eine neue Pairing-Datei für dieses iPhone.\n\n\(message)",
+                "The pairing file could not be imported. Use a new pairing file for this iPhone.\n\n\(message)",
                 operationID: operationID
             )
         } else {
-            presentError(title: "Pairing-Import fehlgeschlagen", message: message)
+            presentError(title: "Pairing import failed", message: message)
         }
     }
 
@@ -120,7 +120,7 @@ extension AppModel {
         pairingState = .ready
         tunnelState = .required
         developerImageState = .required
-        preparationMessage = "Pairing-Datei importiert"
+        preparationMessage = "Pairing file imported"
     }
 }
 

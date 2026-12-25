@@ -63,7 +63,7 @@ struct CellularStartView: View {
                 .padding(.top, 30)
                 .padding(.bottom, 36)
             }
-            .navigationTitle(model.isLaunchingOnWiFi ? "Teleport starten" : "Mit mobilen Daten starten")
+            .navigationTitle(model.isLaunchingOnWiFi ? "Start teleport" : "Start on mobile data")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -73,16 +73,16 @@ struct CellularStartView: View {
         }
         .interactiveDismissDisabled(true)
         .confirmationDialog(
-            "Mit SideStore importieren?",
+            "Import with SideStore?",
             isPresented: $isSideStoreConfirmationPresented,
             titleVisibility: .visible
         ) {
-            Button("SideStore öffnen") {
+            Button("Open SideStore") {
                 model.requestPairingFromSideStore()
             }
-            Button("Abbrechen", role: .cancel) {}
+            Button("Cancel", role: .cancel) {}
         } message: {
-            Text("SideStore übergibt die Pairing-Datei über einen Link, der in Logs auftauchen kann.")
+            Text("SideStore passes the pairing file through a link that can show up in logs.")
         }
         .fileImporter(
             isPresented: $isChoosingPairingFile,

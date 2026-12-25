@@ -168,28 +168,28 @@ private struct HandoffDialogs: ViewModifier {
     func body(content: Content) -> some View {
         content
             .confirmationDialog(
-                "Auf mobile Daten wechseln?",
+                "Switch to mobile data?",
                 isPresented: $isHandoffPresented,
                 titleVisibility: .visible
             ) {
-                Button("Wechsel vorbereiten") {
+                Button("Prepare switch") {
                     model.armCellularHandoff()
                 }
-                Button("Abbrechen", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("LocalDevVPN muss verbunden bleiben, Flugmodus AN und WLAN AUS. Tippe auf „Wechsel vorbereiten“, warte bis „Flugmodus jetzt ausschalten“ erscheint und schalte ihn dann im Kontrollzentrum aus – WLAN bleibt aus.")
+                Text("LocalDevVPN must stay connected, with Airplane Mode ON and Wi-Fi OFF. Tap “Prepare switch”, wait until “Turn off Airplane Mode now” appears, then turn it off in Control Center. Keep Wi-Fi off.")
             }
             .confirmationDialog(
-                "Standort-Updates fortsetzen?",
+                "Resume location updates?",
                 isPresented: $isResumePresented,
                 titleVisibility: .visible
             ) {
-                Button("Fortsetzen") {
+                Button("Resume") {
                     model.resumeSimulationAfterHandoffFailure()
                 }
-                Button("Abbrechen", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Schalte vorher wieder den Flugmodus ein (WLAN aus) oder verbinde dich mit einem WLAN. Nur mit mobilen Daten kann die Verbindung abbrechen.")
+                Text("First turn Airplane Mode back on (Wi-Fi off) or connect to Wi-Fi. On mobile data alone, the connection may drop.")
             }
     }
 }

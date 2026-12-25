@@ -11,7 +11,7 @@ extension MapSpoofView {
                 TextField(
                     "",
                     text: $searchText,
-                    prompt: Text("Wohin willst du?").foregroundColor(Theme.secondaryText)
+                    prompt: Text("Where to?").foregroundColor(Theme.secondaryText)
                 )
                 .focused($isSearchFocused)
                 .submitLabel(.search)
@@ -42,7 +42,7 @@ extension MapSpoofView {
                 CircleIconButton(systemName: "star.fill") {
                     isFavoritesPresented = true
                 }
-                .accessibilityLabel("Favoriten")
+                .accessibilityLabel("Favorites")
 
                 CircleIconButton(
                     systemName: model.isReady ? "checkmark.shield.fill" : "gearshape.fill",
@@ -50,7 +50,7 @@ extension MapSpoofView {
                 ) {
                     model.isSetupPresented = true
                 }
-                .accessibilityLabel("Einstellungen")
+                .accessibilityLabel("Settings")
             }
         }
         .padding(.top, 4)
@@ -88,14 +88,14 @@ extension MapSpoofView {
             if placeSearch.isCompleting && placeSearch.suggestions.isEmpty {
                 HStack(spacing: 10) {
                     ProgressView().tint(.white)
-                    Text("Suche Orte …")
+                    Text("Searching places …")
                         .foregroundStyle(Theme.secondaryText)
                 }
                 .padding(16)
             }
 
             if searchText.isEmpty {
-                Text("Tippe einen Ort, eine Adresse oder eine Stadt ein.")
+                Text("Enter a place, an address or a city.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondaryText)
                     .padding(16)
@@ -133,7 +133,7 @@ extension MapSpoofView {
             }
 
             if placeSearch.completionFailed, !searchText.isEmpty, placeSearch.suggestions.isEmpty {
-                Label("Vorschläge gerade nicht verfügbar", systemImage: "wifi.exclamationmark")
+                Label("Suggestions unavailable right now", systemImage: "wifi.exclamationmark")
                     .foregroundStyle(Theme.secondaryText)
                     .padding(16)
             }
@@ -169,21 +169,21 @@ extension MapSpoofView {
 
     private func eventTitle(_ kind: SimulationEventKind) -> String {
         switch kind {
-        case .started: return "Teleportiert"
-        case .moved: return "Standort verschoben"
-        case .cellularReady: return "Mobile Daten aktiv"
-        case .stopped: return "Echter Standort zurück"
-        case .connectionLost: return "Verbindung verloren"
+        case .started: return "Teleported"
+        case .moved: return "Location moved"
+        case .cellularReady: return "Mobile data active"
+        case .stopped: return "Real location restored"
+        case .connectionLost: return "Connection lost"
         }
     }
 
     private func eventDetail(_ event: SimulationEvent) -> String {
-        if event.kind == .connectionLost { return "Öffne die App, um neu zu verbinden" }
-        if event.kind == .stopped { return "Dein iPhone nutzt wieder echtes GPS" }
+        if event.kind == .connectionLost { return "Open the app to reconnect" }
+        if event.kind == .stopped { return "Your iPhone is using real GPS again" }
         if let coordinate = event.coordinate {
             return placeName.isEmpty ? coordinate.shortText : placeName
         }
-        return "Standort aktualisiert"
+        return "Location updated"
     }
 
     private func eventSymbol(_ kind: SimulationEventKind) -> String {

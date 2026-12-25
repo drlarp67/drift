@@ -21,8 +21,8 @@ extension AppModel {
             DiagnosticsLog.shared.record("lifecycle", "stale simulation session marker consumed")
             publishSimulationEvent(.connectionLost)
             presentError(
-                title: "Fake-Standort wurde beendet",
-                message: "Drift wurde geschlossen, während der Fake-Standort lief. Prüf deinen Standort, bevor du weitermachst."
+                title: "Simulated location ended",
+                message: "Drift was closed while the simulated location was active. Check your location before you continue."
             )
         }
 

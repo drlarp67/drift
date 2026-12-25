@@ -5,7 +5,7 @@ extension AppModel {
     func startSimulation(at coordinate: SelectedCoordinate) async {
         guard cellularLaunchOperationID == nil else { return }
         guard coordinate.isValid else {
-            presentError(title: "Ungültiger Ort", message: "Wähle einen Punkt auf der Karte.")
+            presentError(title: "Invalid location", message: "Choose a point on the map.")
             return
         }
 
@@ -65,8 +65,8 @@ extension AppModel {
                     try BackgroundKeepAlive.shared.start()
                 } catch {
                     presentError(
-                        title: "Hintergrund-Modus nicht verfügbar",
-                        message: "Der Standort ist gesetzt, kann im Hintergrund aber abbrechen.\n\n\(error.localizedDescription)"
+                        title: "Background mode unavailable",
+                        message: "The location is set but may stop in the background.\n\n\(error.localizedDescription)"
                     )
                 }
             }
@@ -98,7 +98,7 @@ extension AppModel {
             } else {
                 invalidateConnectionReadiness()
                 isSetupPresented = true
-                presentError(title: "Standort setzen fehlgeschlagen", error: error)
+                presentError(title: "Could not set location", error: error)
             }
         }
         isChangingSimulation = false
@@ -138,8 +138,8 @@ extension AppModel {
             )
             invalidateConnectionReadiness()
             presentError(
-                title: "Echter Standort nicht bestätigt",
-                message: "Die Verbindung ist weg. Schalte LocalDevVPN aus oder starte das iPhone neu, falls noch der Fake-Standort angezeigt wird.\n\n\(error.localizedDescription)"
+                title: "Real location not confirmed",
+                message: "The connection is gone. If the simulated location still shows, turn off LocalDevVPN or restart the iPhone.\n\n\(error.localizedDescription)"
             )
         }
 
@@ -271,8 +271,8 @@ extension AppModel {
             }
         } else {
             presentError(
-                title: "Verbindung beendet",
-                message: "Die Verbindung wurde getrennt, dein iPhone nutzt evtl. wieder echtes GPS.\n\n\(error.localizedDescription)"
+                title: "Connection ended",
+                message: "The connection was closed. Your iPhone may be using its real GPS again.\n\n\(error.localizedDescription)"
             )
         }
     }

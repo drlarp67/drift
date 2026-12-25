@@ -5,8 +5,6 @@
 You need a Windows PC **once** (and again every 7 days if you use a free Apple ID).
 Everything else happens on the iPhone.
 
-> The app itself is currently in **German**. Button names below are shown as *German (English)*.
-
 ## 1. On your PC
 
 ### Option A: installer (recommended)
@@ -37,13 +35,13 @@ Everything else happens on the iPhone.
 2. Open **Drift**. The setup assistant walks you through:
    - **Developer Mode**: *Settings → Privacy & Security → Developer Mode* → on, then restart and tap **Turn On**
    - **LocalDevVPN**: install it from the App Store, open it once via the button in Drift and allow the VPN configuration. After that Drift switches it on by itself.
-   - **Pairing record**: tap **Von SideStore holen** (*Get from SideStore*) if SideStore is installed, or import a pairing file (see FAQ)
-3. Done! Pick a place → **Teleportieren** (*Teleport*). The red **Spoofing stoppen** (*Stop spoofing*) button brings your real GPS back.
+   - **Pairing record**: tap **Get from SideStore** if SideStore is installed, or import a pairing file (see FAQ)
+3. Done! Pick a place → **Teleport**. The red **Stop spoofing** button brings your real GPS back.
 
 ## FAQ
 
 **Do I need Wi-Fi?**
-Starting is easiest on Wi-Fi. Without Wi-Fi, Drift shows *Mit mobilen Daten starten* (Start on mobile data) and guides you through a
+Starting is easiest on Wi-Fi. Without Wi-Fi, Drift shows *Start on mobile data* and guides you through a
 short Airplane-Mode trick.
 
 **Why does LocalDevVPN have to be a separate app?**

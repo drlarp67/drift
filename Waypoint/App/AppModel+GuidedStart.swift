@@ -50,7 +50,7 @@ extension AppModel {
 
         guard CellularPathMonitor.shared.activeConnection == .wifi else {
             failCellularLaunch(
-                "Das WLAN ist weggefallen. Verbinde dich wieder oder schließe das Fenster, um mobile Daten zu nutzen.",
+                "Wi-Fi was lost. Reconnect, or close this window to use mobile data.",
                 operationID: operationID
             )
             return
@@ -115,7 +115,7 @@ extension AppModel {
                 await bridge.disconnect()
             }
             failCellularLaunch(
-                "Drift konnte nicht starten. Prüfe, ob LocalDevVPN und der Entwicklermodus an sind, und versuch es nochmal.\n\n\(error.localizedDescription)",
+                "Drift could not start. Check that LocalDevVPN and Developer Mode are on, then try again.\n\n\(error.localizedDescription)",
                 operationID: operationID
             )
         }
@@ -208,7 +208,7 @@ extension AppModel {
                 await bridge.disconnect()
             }
             failCellularLaunch(
-                "Drift konnte nicht starten. Prüfe, ob der Entwicklermodus an ist, und versuch es nochmal.\n\n\(error.localizedDescription)",
+                "Drift could not start. Check that Developer Mode is on, then try again.\n\n\(error.localizedDescription)",
                 operationID: operationID
             )
         }
@@ -267,8 +267,8 @@ extension AppModel {
                 metadata: ["error": error.localizedDescription]
             )
             presentError(
-                title: "Hintergrund-Modus nicht verfügbar",
-                message: "Der Standort läuft, kann im Hintergrund aber abbrechen.\n\n\(error.localizedDescription)"
+                title: "Background mode unavailable",
+                message: "The location is active but may stop in the background.\n\n\(error.localizedDescription)"
             )
         }
     }

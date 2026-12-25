@@ -44,7 +44,7 @@ extension DeviceBridge {
         do {
             try consume(
                 pairingPath.withCString { rp_pairing_file_read($0, &pairingHandle) },
-                fallback: "Die Pairing-Datei ist ungültig. Importiere eine neue für dieses iPhone."
+                fallback: "The pairing file is invalid. Import a new one for this iPhone."
             )
             guard let pairingHandle else {
                 throw DeviceBridgeError.message("The pairing file did not create a valid pairing record.")
@@ -92,7 +92,7 @@ extension DeviceBridge {
         do {
             try consume(
                 tunnelError,
-                fallback: "Keine Verbindung über LocalDevVPN. Ist LocalDevVPN an und das WLAN verbunden?"
+                fallback: "No connection through LocalDevVPN. Is LocalDevVPN on and Wi-Fi connected?"
             )
             guard adapter != nil, handshake != nil else {
                 throw DeviceBridgeError.message("The developer tunnel opened without valid connection handles.")

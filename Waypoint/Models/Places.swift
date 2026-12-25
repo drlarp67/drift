@@ -17,7 +17,7 @@ struct QuickCity: Identifiable, Hashable {
         QuickCity(id: "dubai", flag: "🇦🇪", name: "Dubai", latitude: 25.1972, longitude: 55.2744),
         QuickCity(id: "paris", flag: "🇫🇷", name: "Paris", latitude: 48.8584, longitude: 2.2945),
         QuickCity(id: "newyork", flag: "🇺🇸", name: "New York", latitude: 40.7580, longitude: -73.9855),
-        QuickCity(id: "tokyo", flag: "🇯🇵", name: "Tokio", latitude: 35.6595, longitude: 139.7005),
+        QuickCity(id: "tokyo", flag: "🇯🇵", name: "Tokyo", latitude: 35.6595, longitude: 139.7005),
         QuickCity(id: "bali", flag: "🇮🇩", name: "Bali", latitude: -8.6500, longitude: 115.1380),
         QuickCity(id: "london", flag: "🇬🇧", name: "London", latitude: 51.5007, longitude: -0.1246),
         QuickCity(id: "miami", flag: "🇺🇸", name: "Miami", latitude: 25.7907, longitude: -80.1300),

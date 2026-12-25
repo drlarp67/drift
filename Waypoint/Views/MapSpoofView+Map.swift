@@ -6,12 +6,12 @@ extension MapSpoofView {
         MapReader { proxy in
             Map(position: $cameraPosition, interactionModes: .all) {
                 if let active = model.simulatedCoordinate, active != selection {
-                    Annotation("Aktiver Standort", coordinate: active.coreLocationCoordinate, anchor: .center) {
+                    Annotation("Active location", coordinate: active.coreLocationCoordinate, anchor: .center) {
                         ActiveDot()
                     }
                 }
 
-                Annotation("Ziel", coordinate: selection.coreLocationCoordinate, anchor: .bottom) {
+                Annotation("Destination", coordinate: selection.coreLocationCoordinate, anchor: .bottom) {
                     draggablePin(proxy: proxy)
                 }
             }
@@ -46,8 +46,8 @@ extension MapSpoofView {
                         select(coordinate)
                     }
             )
-            .accessibilityLabel("Ziel-Pin")
-            .accessibilityHint("Ziehen, um einen Ort auszuwählen")
+            .accessibilityLabel("Destination pin")
+            .accessibilityHint("Drag to choose a place")
     }
 }
 

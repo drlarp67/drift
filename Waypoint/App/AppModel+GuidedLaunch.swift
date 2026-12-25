@@ -73,7 +73,7 @@ extension AppModel {
             cellularLaunchState = .needsLocalDevVPN
         } else {
             cellularLaunchState = PairingFileStore.exists
-                ? .cachingSupportFiles("Prüfe einmalige Dateien …")
+                ? .cachingSupportFiles("Checking one-time files …")
                 : .needsPairing
         }
         isCellularStartPresented = true
@@ -164,7 +164,7 @@ extension AppModel {
         pairingState = .required
         tunnelState = .required
         developerImageState = .required
-        preparationMessage = "Wähle eine neue Pairing-Datei"
+        preparationMessage = "Choose a new pairing file"
         cellularLaunchState = .needsPairing
     }
 
@@ -211,7 +211,7 @@ extension AppModel {
             ]
         )
         cancelCellularHandoffWork(resetState: simulatedCoordinate == nil)
-        cellularLaunchState = .cachingSupportFiles("Prüfe einmalige Dateien …")
+        cellularLaunchState = .cachingSupportFiles("Checking one-time files …")
 
         cellularLaunchTask = Task { [weak self] in
             guard let self else { return }
@@ -219,13 +219,13 @@ extension AppModel {
             do {
                 for artifact in DeveloperImageStore.artifacts where !DeveloperImageStore.isPresent(artifact) {
                     guard cellularLaunchOperationID == operationID else { return }
-                    cellularLaunchState = .cachingSupportFiles("Lade \(artifact.label) …")
+                    cellularLaunchState = .cachingSupportFiles("Downloading \(artifact.label) …")
                     try await DeveloperImageStore.download(artifact)
                     try Task.checkCancellation()
                 }
 
                 guard cellularLaunchOperationID == operationID else { return }
-                cellularLaunchState = .cachingSupportFiles("Schließe Einrichtung ab …")
+                cellularLaunchState = .cachingSupportFiles("Finishing setup …")
                 guard cellularLaunchOperationID == operationID else { return }
                 cellularLaunchState = .openingLocalDevVPN
                 didLeaveForLocalDevVPN = false
@@ -246,7 +246,7 @@ extension AppModel {
                 if !didOpen {
                     if isLocalDevVPNInstalled {
                         failCellularLaunch(
-                            "LocalDevVPN konnte nicht geöffnet werden. Aktualisiere sie im App Store und versuch es nochmal.",
+                            "LocalDevVPN could not be opened. Update it in the App Store and try again.",
                             operationID: operationID
                         )
                     } else {
@@ -257,10 +257,10 @@ extension AppModel {
                 return
             } catch {
                 let connectionAdvice = pendingLaunchRoute == .wifi
-                    ? "Prüfe dein WLAN und versuch es nochmal."
-                    : "Schalte mobile Daten an und versuch es nochmal."
+                    ? "Check your Wi-Fi and try again."
+                    : "Turn on mobile data and try again."
                 failCellularLaunch(
-                    "Drift konnte die einmaligen Support-Dateien nicht laden. \(connectionAdvice)\n\n\(error.localizedDescription)",
+                    "Drift could not download the one-time support files. \(connectionAdvice)\n\n\(error.localizedDescription)",
                     operationID: operationID
                 )
             }

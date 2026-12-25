@@ -35,13 +35,13 @@ Alles andere passiert am iPhone.
 2. **Drift öffnen.** Der Einrichtungs-Assistent führt dich durch:
    - **Entwicklermodus**: *Einstellungen → Datenschutz & Sicherheit → Entwicklermodus* → an, neu starten, **Aktivieren** tippen
    - **LocalDevVPN**: aus dem App Store laden, über den Knopf in Drift einmal öffnen und das VPN erlauben. Danach schaltet Drift es selbst an.
-   - **Pairing-Datei**: **Von SideStore holen** (falls SideStore installiert ist) oder Datei importieren (siehe FAQ)
-3. Fertig! Ort wählen → **Teleportieren**. Der rote Knopf **Spoofing stoppen** holt dein echtes GPS zurück.
+   - **Pairing-Datei**: **Get from SideStore** (falls SideStore installiert ist) oder Datei importieren (siehe FAQ)
+3. Fertig! Ort wählen → **Teleport**. Der rote Knopf **Stop spoofing** holt dein echtes GPS zurück.
 
 ## FAQ
 
 **Brauche ich WLAN?**
-Am einfachsten startest du im WLAN. Ohne WLAN zeigt Drift *Mit mobilen Daten starten* und führt dich durch einen
+Am einfachsten startest du im WLAN. Ohne WLAN zeigt Drift *Start on mobile data* und führt dich durch einen
 kurzen Flugmodus-Trick.
 
 **Warum ist LocalDevVPN eine eigene App?**

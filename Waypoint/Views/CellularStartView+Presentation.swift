@@ -4,17 +4,17 @@ extension CellularStartView {
     @ViewBuilder
     var toolbarAction: some View {
         if model.canCancelCellularLaunch {
-            Button("Abbrechen") {
+            Button("Cancel") {
                 model.cancelCellularLaunch()
             }
         } else {
             switch model.cellularLaunchState {
             case .failed:
-                Button("Schließen") {
+                Button("Close") {
                     model.closeCellularLaunch()
                 }
             case .succeeded:
-                Button("Schließen") {
+                Button("Close") {
                     model.finishCellularLaunch()
                 }
             default:
@@ -29,8 +29,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "antenna.radiowaves.left.and.right",
                 color: .blue,
-                title: "Einen Moment …",
-                message: "Drift bereitet den Start vor.",
+                title: "One moment …",
+                message: "Drift is getting ready to start.",
                 showsActivity: true
             )
 
@@ -38,8 +38,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "network.badge.shield.half.filled",
                 color: .blue,
-                title: "LocalDevVPN installieren",
-                message: "Drift braucht die Gratis-App LocalDevVPN, um mit deinem iPhone zu reden. Installier sie und komm zurück – es geht automatisch weiter.",
+                title: "Install LocalDevVPN",
+                message: "Drift needs the free app LocalDevVPN to talk to your iPhone. Install it and come back. Drift continues automatically.",
                 showsActivity: false
             )
 
@@ -47,8 +47,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "doc.badge.plus",
                 color: .blue,
-                title: "Einmalige Einrichtung",
-                message: "Hol dir die Pairing-Datei deines iPhones. Der Entwicklermodus muss in den Einstellungen an sein.",
+                title: "One-time setup",
+                message: "Get your iPhone's pairing file. Developer Mode must be on in Settings.",
                 showsActivity: false
             )
 
@@ -56,10 +56,10 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "arrow.down.circle.fill",
                 color: .blue,
-                title: "Drift wird vorbereitet",
+                title: "Preparing Drift",
                 message: model.isLaunchingOnWiFi
-                    ? "\(message) WLAN verbunden lassen. Der erste Download ist ca. 17 MB groß."
-                    : "\(message) Mobile Daten an lassen. Der erste Download ist ca. 17 MB groß.",
+                    ? "\(message) Keep Wi-Fi connected. The first download is about 17 MB."
+                    : "\(message) Keep mobile data on. The first download is about 17 MB.",
                 showsActivity: true
             )
 
@@ -67,8 +67,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "network.badge.shield.half.filled",
                 color: .blue,
-                title: "LocalDevVPN wird eingeschaltet",
-                message: "Drift kommt automatisch zurück, sobald das VPN läuft.",
+                title: "Turning on LocalDevVPN",
+                message: "Drift returns automatically once the VPN is running.",
                 showsActivity: true
             )
 
@@ -76,10 +76,10 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "network.badge.shield.half.filled",
                 color: .blue,
-                title: "Warte auf LocalDevVPN",
+                title: "Waiting for LocalDevVPN",
                 message: model.isLaunchingOnWiFi
-                    ? "WLAN noch kurz verbunden lassen."
-                    : "Mobile Daten noch kurz an lassen.",
+                    ? "Keep Wi-Fi connected a little longer."
+                    : "Keep mobile data on a little longer.",
                 showsActivity: true
             )
 
@@ -87,20 +87,20 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "airplane",
                 color: .blue,
-                title: "Flugmodus einschalten",
-                message: "Kontrollzentrum öffnen → Flugmodus AN, WLAN AUS lassen. Drift macht automatisch weiter, sobald das iPhone offline ist.",
+                title: "Turn on Airplane Mode",
+                message: "Open Control Center → Airplane Mode ON, keep Wi-Fi OFF. Drift continues automatically once the iPhone is offline.",
                 showsActivity: true,
-                activityLabel: "Warte auf Flugmodus"
+                activityLabel: "Waiting for Airplane Mode"
             )
 
         case .preparingDevice:
             return StepPresentation(
                 symbol: "iphone",
                 color: .blue,
-                title: "iPhone wird vorbereitet",
+                title: "Preparing iPhone",
                 message: model.isLaunchingOnWiFi
-                    ? "Drift kurz offen lassen."
-                    : "Flugmodus an und WLAN aus lassen.",
+                    ? "Keep Drift open for a moment."
+                    : "Keep Airplane Mode on and Wi-Fi off.",
                 showsActivity: true
             )
 
@@ -108,10 +108,10 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "location.fill",
                 color: .blue,
-                title: "Standort wird gesetzt",
+                title: "Setting location",
                 message: model.isLaunchingOnWiFi
-                    ? "Über dein aktuelles WLAN."
-                    : "Noch kurz im Flugmodus bleiben.",
+                    ? "Using your current Wi-Fi."
+                    : "Stay in Airplane Mode a little longer.",
                 showsActivity: true
             )
 
@@ -122,10 +122,10 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "checkmark.circle.fill",
                 color: .green,
-                title: model.isLaunchingOnWiFi ? "Du bist da! 🎉" : "Läuft über mobile Daten! 🎉",
+                title: model.isLaunchingOnWiFi ? "You're there! 🎉" : "Running on mobile data! 🎉",
                 message: model.notificationWarningsEnabled
-                    ? (model.isLaunchingOnWiFi ? "Du kannst jetzt andere Apps benutzen." : "Du kannst jetzt andere Apps mit 4G/5G benutzen.")
-                    : "Der Fake-Standort ist aktiv.",
+                    ? (model.isLaunchingOnWiFi ? "You can use other apps now." : "You can use other apps on 4G/5G now.")
+                    : "The simulated location is active.",
                 showsActivity: false
             )
 
@@ -133,7 +133,7 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "exclamationmark.triangle.fill",
                 color: .orange,
-                title: "Hat nicht geklappt",
+                title: "That didn't work",
                 message: message,
                 showsActivity: false
             )
@@ -146,8 +146,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "antenna.radiowaves.left.and.right",
                 color: .blue,
-                title: "Mobile Daten werden vorbereitet",
-                message: "Flugmodus noch kurz an und WLAN aus lassen.",
+                title: "Preparing mobile data",
+                message: "Keep Airplane Mode on and Wi-Fi off a little longer.",
                 showsActivity: true
             )
 
@@ -155,18 +155,18 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "antenna.radiowaves.left.and.right",
                 color: .blue,
-                title: "Flugmodus jetzt AUSschalten",
-                message: "WLAN aus lassen. Drift wartet bis zu \(secondsRemaining) Sekunden auf 4G/5G.",
+                title: "Turn Airplane Mode OFF now",
+                message: "Keep Wi-Fi off. Drift waits up to \(secondsRemaining) seconds for 4G/5G.",
                 showsActivity: true,
-                activityLabel: "Warte auf mobile Daten"
+                activityLabel: "Waiting for mobile data"
             )
 
         case .verifying:
             return StepPresentation(
                 symbol: "antenna.radiowaves.left.and.right",
                 color: .blue,
-                title: "Mobile Daten werden geprüft",
-                message: "WLAN aus lassen und Drift offen lassen.",
+                title: "Checking mobile data",
+                message: "Keep Wi-Fi off and Drift open.",
                 showsActivity: true
             )
 
@@ -174,8 +174,8 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "checkmark.circle.fill",
                 color: .green,
-                title: "Läuft über mobile Daten! 🎉",
-                message: "Du kannst jetzt andere Apps mit 4G/5G benutzen.",
+                title: "Running on mobile data! 🎉",
+                message: "You can use other apps on 4G/5G now.",
                 showsActivity: false
             )
 
@@ -183,7 +183,7 @@ extension CellularStartView {
             return StepPresentation(
                 symbol: "exclamationmark.triangle.fill",
                 color: .orange,
-                title: "Wechsel auf mobile Daten hat nicht geklappt",
+                title: "Switching to mobile data didn't work",
                 message: message,
                 showsActivity: false
             )
@@ -211,5 +211,5 @@ struct StepPresentation {
     let title: String
     let message: String
     let showsActivity: Bool
-    var activityLabel: String = "Lädt"
+    var activityLabel: String = "Loading"
 }
